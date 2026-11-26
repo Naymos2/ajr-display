@@ -234,16 +234,9 @@ svg.i { fill:none; stroke:currentColor; stroke-width:1.75; stroke-linecap:round;
   animation:monte .6s cubic-bezier(.22,.68,.26,1) .7s both;
 }
 #v-fete .adresse svg { width:36px; height:36px; color:var(--orange); flex:none; }
-#v-fete .compte {
-  margin-top:28px; padding:16px 38px; border-radius:999px;
-  font-family:'Campton','Avenir Next','Century Gothic',Futura,'Trebuchet MS',sans-serif; font-weight:700; font-size:34px;
-  background:var(--surface-fort); border:2px solid var(--orange);
-  animation:monte .6s cubic-bezier(.22,.68,.26,1) .78s both;
-}
-#v-fete .compte:empty { display:none; }
 /* Filet de sécurité propre à la vue : état final forcé, quoi qu'il arrive. */
 #v-fete.sure .nom span, #v-fete.sure .pastille-heure, #v-fete.sure .lieu,
-#v-fete.sure .adresse, #v-fete.sure .compte { animation:none !important; opacity:1 !important; transform:none !important; }
+#v-fete.sure .adresse { animation:none !important; opacity:1 !important; transform:none !important; }
 #v-fete.sure .trait path { animation:none !important; stroke-dashoffset:0 !important; }
 #v-fete.sure .jets { display:none; }
 
@@ -475,7 +468,6 @@ body.pause #jauge { animation-play-state:paused; }
         </div>
         <div class="lieu" id="fete-lieu"></div>
         <div class="adresse"><svg class="i" viewBox="0 0 24 24"><path d="M12 21.5c4.4-4.6 6.8-8.2 6.8-11.4a6.8 6.8 0 0 0-13.6 0c0 3.2 2.4 6.8 6.8 11.4z"/><circle cx="12" cy="10" r="2.6"/></svg><span id="fete-adresse"></span></div>
-        <div class="compte" id="fete-compte"></div>
       </div>
     </div>
   </section>
@@ -906,26 +898,7 @@ function estJourDeFete() {
   const n = Date.now(), debut = new Date(f.debut).getTime(), fin = new Date(f.fin).getTime();
   return n >= debut && n < fin;      // une date illisible donne false
 }
-function estVeille(maintenant) {
-  const jour = new Date(CONFIG.fete.date + 'T00:00:00');
-  return maintenant < jour;
-}
-function texteCompte(maintenant) {
-  const hm = (CONFIG.fete.heure || '').split(':').map(Number);
-  if (!Number.isFinite(hm[0])) return '';
-  if (estVeille(maintenant)) return '';   // la veille au soir : pas de décompte
-  const cible = new Date(maintenant); cible.setHours(hm[0], hm[1] || 0, 0, 0);
-  const min = Math.ceil((cible - maintenant) / 60000);
-  if (min > 60)  return 'Dans ' + Math.floor(min / 60) + ' h ' + String(min % 60).padStart(2, '0');
-  if (min > 1)   return 'Dans ' + min + ' minutes';
-  if (min > -20) return 'C\'est l\'heure !';
-  return 'Bonne fête à tout l\'atelier !';
-}
-function majFete() {
-  const n = new Date(), f = CONFIG.fete;
-  $('#fete-compte').textContent = texteCompte(n);
-  $('#fete-voeu').textContent = f.voeu || '';
-}
+function majFete() { $('#fete-voeu').textContent = CONFIG.fete.voeu || ''; }
 (function preparerFete() {
   const f = CONFIG.fete;
   if (!f) return;
@@ -966,7 +939,6 @@ function majFete() {
   }
   $('#fete-jets').innerHTML = j;
 })();
-setInterval(majFete, 20000);
 
 /* ═══════════════════════════════════════════════════════════════════
    ANNONCE EXCEPTIONNELLE
