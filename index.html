@@ -115,13 +115,13 @@ svg.i { fill:none; stroke:currentColor; stroke-width:1.75; stroke-linecap:round;
 
 /* ══ 1 · ACCUEIL ══════════════════════════════════════════════════ */
 #v-accueil { padding:0; }
-#v-accueil .mosaique { position:absolute; inset:0; display:grid; grid-template-columns:repeat(3,1fr); grid-template-rows:repeat(2,1fr); }
+.mosaique { position:absolute; inset:0; display:grid; grid-template-columns:repeat(3,1fr); grid-template-rows:repeat(2,1fr); }
 /* Flou statique, calculé une seule fois : il efface les raccords entre les
    photos sans coût d'affichage continu. */
-#v-accueil .mosaique img { width:100%; height:100%; object-fit:cover; filter:grayscale(1) blur(3px); opacity:.38; transform:scale(1.04); }
+.mosaique img { width:100%; height:100%; object-fit:cover; filter:grayscale(1) blur(3px); opacity:.38; transform:scale(1.04); }
 /* Fond sombre, conforme à la charte : sur fond bleu, le logo est en blanc
    (brandbook p.6). La couleur vient des halos repris de la palette. */
-#v-accueil .voile { position:absolute; inset:0; background:
+.voile { position:absolute; inset:0; background:
   radial-gradient(760px 520px at 13% 76%, rgba(230,0,125,.26) 0%, transparent 70%),
   radial-gradient(860px 580px at 87% 18%, rgba(241,119,0,.24) 0%, transparent 70%),
   radial-gradient(640px 470px at 78% 86%, rgba(171,190,0,.18) 0%, transparent 72%),
@@ -149,6 +149,103 @@ svg.i { fill:none; stroke:currentColor; stroke-width:1.75; stroke-linecap:round;
 }
 #v-accueil .ruban { display:flex; gap:12px; }
 #v-accueil .ruban i { display:block; width:78px; height:9px; border-radius:5px; }
+
+/* ══ 1 bis · JOUR DE FÊTE (remplace l'accueil à la date de CONFIG.fete) ══
+   Tout est animé en opacité / translation / rotation : composité par le GPU.
+   Les animations ne tournent que lorsque la vue est affichée. */
+#v-fete { padding:0; }
+#v-fete .confettis { position:absolute; inset:0; overflow:hidden; pointer-events:none; }
+#v-fete .confettis i {
+  position:absolute; top:0; display:block; opacity:.88; will-change:transform;
+  animation:tombe linear infinite;
+}
+@keyframes tombe {
+  from { transform:translate3d(0,-70px,0) rotate(0deg); }
+  to   { transform:translate3d(var(--dx),1030px,0) rotate(var(--r)); }
+}
+#v-fete .contenu {
+  position:relative; height:100%; display:grid; grid-template-columns:1fr 600px;
+  gap:40px; align-items:center; padding:50px 96px;
+}
+#v-fete .message { display:flex; flex-direction:column; align-items:flex-start; }
+#v-fete .embleme { position:relative; display:grid; place-items:center; width:520px; height:216px; margin-left:-34px; }
+#v-fete .eclat { position:absolute; width:520px; height:auto; transform:rotate(-1.6deg); filter:drop-shadow(0 14px 30px rgba(10,8,40,.38)); }
+#v-fete .marque { position:relative; display:block; width:372px; }
+#v-fete .surtitre { margin-top:44px; }
+#v-fete .bonne {
+  font-family:'Campton','Avenir Next','Century Gothic',Futura,'Trebuchet MS',sans-serif; font-weight:500;
+  font-size:112px; line-height:1; margin-top:20px; color:var(--encre-2);
+}
+#v-fete .nom {
+  position:relative; display:inline-block; white-space:nowrap;
+  font-family:'Campton','Avenir Next','Century Gothic',Futura,'Trebuchet MS',sans-serif; font-weight:800;
+  font-size:196px; line-height:1.04; letter-spacing:-.02em;
+  text-shadow:0 10px 44px rgba(0,0,0,.35);
+}
+#v-fete .nom span { display:inline-block; animation:lettre .7s cubic-bezier(.2,.9,.3,1.25) both; animation-delay:calc(.18s + var(--k) * .05s); }
+@keyframes lettre { from { opacity:0; transform:translateY(70px) rotate(6deg); } to { opacity:1; transform:none; } }
+#v-fete .trait { display:block; width:100%; height:34px; margin-top:-6px; overflow:visible; }
+#v-fete .trait path {
+  fill:none; stroke:var(--orange); stroke-width:10; stroke-linecap:round;
+  stroke-dasharray:1; stroke-dashoffset:1; animation:trace .55s ease-out .8s forwards;
+}
+@keyframes trace { to { stroke-dashoffset:0; } }
+#v-fete .voeu { margin-top:30px; }
+
+#v-fete .rdv { display:flex; flex-direction:column; align-items:center; text-align:center; }
+#v-fete .pastille-heure {
+  position:relative; width:500px; height:500px; display:grid; place-items:center;
+  animation:eclot .7s cubic-bezier(.2,.9,.3,1.2) .3s both;
+}
+@keyframes eclot { from { opacity:0; transform:scale(.2) rotate(-18deg); } to { opacity:1; transform:none; } }
+#v-fete .tache {
+  position:absolute; inset:0; width:100%; height:100%; will-change:transform;
+  filter:drop-shadow(0 22px 44px rgba(10,8,40,.45));
+  animation:tourne 90s linear infinite;
+}
+@keyframes tourne { to { transform:rotate(360deg); } }
+#v-fete .dans { position:relative; display:flex; flex-direction:column; align-items:center; }
+#v-fete .dans .pre {
+  font-family:'Campton','Avenir Next','Century Gothic',Futura,'Trebuchet MS',sans-serif; font-weight:600;
+  font-size:25px; letter-spacing:.18em; text-transform:uppercase; margin-top:14px;
+}
+#v-fete .dans .h {
+  font-family:'Campton','Avenir Next','Century Gothic',Futura,'Trebuchet MS',sans-serif; font-weight:800;
+  font-size:216px; line-height:.98; letter-spacing:-.03em;
+}
+#v-fete .jets { position:absolute; left:50%; top:50%; width:0; height:0; }
+#v-fete .jets i {
+  position:absolute; left:-11px; top:-11px; width:22px; height:22px; border-radius:50%; opacity:0;
+  animation:jet 1s cubic-bezier(.15,.7,.3,1) .5s both;
+}
+@keyframes jet {
+  0%   { opacity:0; transform:translate(0,0) scale(.5); }
+  12%  { opacity:1; }
+  100% { opacity:0; transform:translate(var(--x),var(--y)) scale(.35); }
+}
+#v-fete .lieu {
+  font-family:'Campton','Avenir Next','Century Gothic',Futura,'Trebuchet MS',sans-serif; font-weight:700;
+  font-size:92px; line-height:1; margin-top:26px;
+  animation:monte .6s cubic-bezier(.22,.68,.26,1) .62s both;
+}
+#v-fete .adresse {
+  display:flex; align-items:center; gap:14px; margin-top:18px;
+  font-size:34px; color:var(--encre-2);
+  animation:monte .6s cubic-bezier(.22,.68,.26,1) .7s both;
+}
+#v-fete .adresse svg { width:36px; height:36px; color:var(--orange); flex:none; }
+#v-fete .compte {
+  margin-top:28px; padding:16px 38px; border-radius:999px;
+  font-family:'Campton','Avenir Next','Century Gothic',Futura,'Trebuchet MS',sans-serif; font-weight:700; font-size:34px;
+  background:var(--surface-fort); border:2px solid var(--orange);
+  animation:monte .6s cubic-bezier(.22,.68,.26,1) .78s both;
+}
+#v-fete .compte:empty { display:none; }
+/* Filet de sécurité propre à la vue : état final forcé, quoi qu'il arrive. */
+#v-fete.sure .nom span, #v-fete.sure .pastille-heure, #v-fete.sure .lieu,
+#v-fete.sure .adresse, #v-fete.sure .compte { animation:none !important; opacity:1 !important; transform:none !important; }
+#v-fete.sure .trait path { animation:none !important; stroke-dashoffset:0 !important; }
+#v-fete.sure .jets { display:none; }
 
 /* ══ 2 · ANNONCE ══════════════════════════════════════════════════ */
 #v-annonce { align-items:center; justify-content:center; text-align:center; gap:38px; }
@@ -302,6 +399,7 @@ svg.i { fill:none; stroke:currentColor; stroke-width:1.75; stroke-linecap:round;
   opacity:0; pointer-events:none; z-index:20;
 }
 body.pause #etat-pause { opacity:1; }
+body.seule #jauge, body.seule #points, body.seule #rail::before { visibility:hidden; }
 /* Seule la jauge se fige : les animations d'entrée doivent pouvoir se terminer. */
 body.pause #jauge { animation-play-state:paused; }
 </style>
@@ -337,6 +435,47 @@ body.pause #jauge { animation-play-state:paused; }
         <i style="background:var(--vert)"></i>
         <i style="background:var(--orange)"></i>
         <i style="background:var(--rose)"></i>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ 1 bis · JOUR DE FÊTE (remplace l'accueil à la date de CONFIG.fete) ══ -->
+  <section class="vue" id="v-fete" data-duree="30" data-accent="--orange">
+    <div class="mosaique">
+      <img src="assets/photo-1.jpg" alt=""><img src="assets/photo-2.jpg" alt=""><img src="assets/photo-3.jpg" alt="">
+      <img src="assets/photo-4.jpg" alt=""><img src="assets/photo-5.jpg" alt=""><img src="assets/photo-6.jpg" alt="">
+    </div>
+    <div class="voile"></div>
+    <div class="confettis" id="fete-confettis"></div>
+    <div class="contenu">
+      <div class="message">
+        <div class="embleme">
+          <svg class="eclat" viewBox="0 0 1000 420" aria-hidden="true">
+            <g fill="#f8f8fc">
+              <path d="M48 214C34 132 98 56 194 44c68-8 122 18 188 12 68-6 114-36 188-30 74 6 110 40 178 40 86 0 162-24 204 36 46 64 34 146-2 204-36 58-104 86-180 82-76-4-122-22-192-16-72 6-118 28-192 32-82 4-162 6-228-28C86 338 62 298 48 214z"/>
+              <ellipse cx="22" cy="300" rx="17" ry="15"/>
+              <ellipse cx="972" cy="52" rx="13" ry="12"/>
+              <ellipse cx="120" cy="26" rx="10" ry="9"/>
+            </g>
+          </svg>
+          <img class="marque" src="assets/logo-lockup.png" alt="Atelier Jean Regniers">
+        </div>
+        <div class="surtitre" id="fete-date"></div>
+        <div class="bonne">Bonne</div>
+        <div class="nom"><span id="fete-nom"></span>
+          <svg class="trait" viewBox="0 0 800 34" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M8 24C130 8 300 5 470 13c120 6 210 8 322 3"/></svg>
+        </div>
+        <div class="soustitre voeu" id="fete-voeu"></div>
+      </div>
+      <div class="rdv">
+        <div class="pastille-heure">
+          <div class="jets" id="fete-jets"></div>
+          <svg class="tache" viewBox="0 0 600 600" aria-hidden="true"><path fill="#F17700" d="M300 34c92-12 188 30 236 112 42 72 48 172 6 250-44 82-130 160-232 166-96 6-196-42-248-126C14 358 8 246 54 162 100 80 202 46 300 34z"/></svg>
+          <div class="dans"><span class="pre">Rendez-vous vers</span><span class="h" id="fete-heure"></span></div>
+        </div>
+        <div class="lieu" id="fete-lieu"></div>
+        <div class="adresse"><svg class="i" viewBox="0 0 24 24"><path d="M12 21.5c4.4-4.6 6.8-8.2 6.8-11.4a6.8 6.8 0 0 0-13.6 0c0 3.2 2.4 6.8 6.8 11.4z"/><circle cx="12" cy="10" r="2.6"/></svg><span id="fete-adresse"></span></div>
+        <div class="compte" id="fete-compte"></div>
       </div>
     </div>
   </section>
@@ -558,6 +697,20 @@ const CONFIG = {
   // Minutes entre deux relevés météo
   rafraichirMeteo: 30,
 
+  // Fête : entre « debut » et « fin », la vue de fête reste seule à l'écran.
+  // Avant et après, l'écran habituel tourne normalement, sans rien toucher.
+  fete: {
+    debut: '2026-11-26T18:00',
+    fin:   '2026-11-27T18:00',
+    date: '2026-11-27',
+    nom: 'Saint-Éloi',
+    voeu: 'Aujourd\'hui, on fête ça ensemble.',
+    voeuVeille: 'Demain, on fête ça ensemble.',
+    heure: '11:00',
+    lieu: 'Andiamo !',
+    adresse: 'Rue de Beaumont 18, Gozée'
+  },
+
   // Heure du rechargement nocturne (prise en compte des mises à jour)
   heureRechargement: 3
 };
@@ -565,7 +718,8 @@ const CONFIG = {
 /* Paramètres d'adresse pour les tests :
    ?tout=1      affiche toutes les vues, y compris les conditionnelles
    ?vue=5       démarre sur la vue n° 5
-   ?chaleur=1   force la vue Hydratation                                  */
+   ?chaleur=1   force la vue Hydratation
+   ?fete=1      force la vue du jour de fête                              */
 const OPT = new URLSearchParams(location.search);
 
 /* ═══════════════════════════════════════════════════════════════════
@@ -596,18 +750,19 @@ ajuster();
    HORLOGE  (+ rechargement nocturne)
    ═══════════════════════════════════════════════════════════════════ */
 const elHeure = $('#heure'), elDate = $('#date');
-let dernierRechargement = null;
+// Jour où la page a été chargée : sert au rechargement nocturne.
+const jourChargement = new Date().toDateString();
 function horloge() {
   const n = new Date();
   elHeure.textContent = n.toLocaleTimeString('fr-BE', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
   const d = n.toLocaleDateString('fr-BE', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
   elDate.textContent = d.charAt(0).toUpperCase() + d.slice(1);
 
-  const jour = n.toDateString();
-  if (n.getHours() === CONFIG.heureRechargement && dernierRechargement && dernierRechargement !== jour) {
+  // Une seule fois par nuit : après rechargement, le jour de chargement
+  // redevient celui du jour et la condition ne se répète pas.
+  if (n.getHours() === CONFIG.heureRechargement && n.toDateString() !== jourChargement) {
     location.reload();
   }
-  dernierRechargement = jour;
 }
 horloge();
 setInterval(horloge, 1000);
@@ -743,6 +898,78 @@ chargerMeteo();
 setInterval(chargerMeteo, CONFIG.rafraichirMeteo * 60000);
 
 /* ═══════════════════════════════════════════════════════════════════
+   JOUR DE FÊTE
+   ═══════════════════════════════════════════════════════════════════ */
+function estJourDeFete() {
+  if (OPT.has('fete')) return true;
+  const f = CONFIG.fete;
+  if (!f || !f.debut || !f.fin) return false;
+  const n = Date.now(), debut = new Date(f.debut).getTime(), fin = new Date(f.fin).getTime();
+  return n >= debut && n < fin;      // une date illisible donne false
+}
+function estVeille(maintenant) {
+  const jour = new Date(CONFIG.fete.date + 'T00:00:00');
+  return maintenant < jour;
+}
+function texteCompte(maintenant) {
+  const hm = (CONFIG.fete.heure || '').split(':').map(Number);
+  if (!Number.isFinite(hm[0])) return '';
+  if (estVeille(maintenant)) return 'C\'est demain !';
+  const cible = new Date(maintenant); cible.setHours(hm[0], hm[1] || 0, 0, 0);
+  const min = Math.ceil((cible - maintenant) / 60000);
+  if (min > 60)  return 'Dans ' + Math.floor(min / 60) + ' h ' + String(min % 60).padStart(2, '0');
+  if (min > 1)   return 'Dans ' + min + ' minutes';
+  if (min > -20) return 'C\'est l\'heure !';
+  return 'Bonne fête à tout l\'atelier !';
+}
+function majFete() {
+  const n = new Date(), f = CONFIG.fete;
+  $('#fete-compte').textContent = texteCompte(n);
+  $('#fete-voeu').textContent = (estVeille(n) ? f.voeuVeille : f.voeu) || '';
+}
+(function preparerFete() {
+  const f = CONFIG.fete;
+  if (!f) return;
+  const d = new Date(f.date + 'T12:00:00');
+  if (!isNaN(d)) $('#fete-date').textContent = d.toLocaleDateString('fr-BE', { weekday: 'long', day: 'numeric', month: 'long' });
+  // Une lettre par élément, pour l'entrée en cascade du nom
+  $('#fete-nom').outerHTML = Array.from(f.nom || '').map((c, k) =>
+    '<span style="--k:' + k + '">' + (c === ' ' ? '&nbsp;' : c) + '</span>').join('');
+  $('#fete-voeu').textContent = f.voeu || '';
+  const hm = (f.heure || '').split(':');
+  $('#fete-heure').textContent = parseInt(hm[0], 10) + 'h' + (hm[1] && hm[1] !== '00' ? hm[1] : '');
+  $('#fete-lieu').textContent = f.lieu || '';
+  $('#fete-adresse').textContent = f.adresse || '';
+
+  // Confettis aux couleurs de la marque. Tirage à graine fixe : même rendu
+  // à chaque chargement, aucun calcul pendant l'affichage.
+  let g = 20261127;
+  const alea = () => (g = (g * 1664525 + 1013904223) % 4294967296) / 4294967296;
+  const teintes = ['var(--vert)', 'var(--orange)', 'var(--rose)', 'rgba(255,255,255,.9)'];
+  let h = '';
+  for (let k = 0; k < 30; k++) {
+    const t = 14 + alea() * 20, forme = k % 3, duree = 9 + alea() * 8;
+    const l = forme === 1 ? t * 1.9 : t, ht = forme === 1 ? t * .42 : t;
+    const rayon = forme === 0 ? '50%' : forme === 1 ? '999px' : '62% 38% 55% 45% / 48% 60% 40% 52%';
+    h += '<i style="left:' + Math.round(alea() * 1900) + 'px;width:' + l.toFixed(0) + 'px;height:' + ht.toFixed(0)
+      + 'px;border-radius:' + rayon + ';background:' + teintes[k % 4]
+      + ';--dx:' + Math.round((alea() - .5) * 180) + 'px;--r:' + Math.round((alea() - .5) * 900) + 'deg'
+      + ';animation-duration:' + duree.toFixed(1) + 's;animation-delay:-' + (alea() * duree).toFixed(1) + 's"></i>';
+  }
+  $('#fete-confettis').innerHTML = h;
+
+  // Gerbe d'éclats autour de l'heure, jouée une fois à l'entrée de la vue
+  let j = '';
+  for (let k = 0; k < 16; k++) {
+    const a = k / 16 * Math.PI * 2 + .2, dist = 310 + alea() * 110;
+    j += '<i style="background:' + teintes[k % 4] + ';--x:' + Math.round(Math.cos(a) * dist) + 'px;--y:'
+      + Math.round(Math.sin(a) * dist) + 'px"></i>';
+  }
+  $('#fete-jets').innerHTML = j;
+})();
+setInterval(majFete, 20000);
+
+/* ═══════════════════════════════════════════════════════════════════
    ANNONCE EXCEPTIONNELLE
    ═══════════════════════════════════════════════════════════════════ */
 (function preparerAnnonce() {
@@ -769,7 +996,8 @@ $$('#scene img').forEach(img => {
    permanente, donc une charge processeur quasi nulle sur 24 h.
    ═══════════════════════════════════════════════════════════════════ */
 const VUES = [
-  { id: 'v-accueil' },
+  { id: 'v-accueil',     visible: () => !estJourDeFete(), strict: true },
+  { id: 'v-fete',        visible: estJourDeFete, strict: true, entree: majFete },
   { id: 'v-annonce',     visible: annonceActive, sansMessageInutile: true },
   { id: 'v-vision' },
   { id: 'v-engagements' },
@@ -795,11 +1023,14 @@ let minuteur = null, filet = null, debutVue = 0, restant = 0, enPause = false;
 let dernierChangement = Date.now();
 
 function listeActive() {
+  // Jour de fête : pas de travail, pas de visiteurs. La vue de fête reste
+  // seule à l'écran toute la journée.
+  if (estJourDeFete()) return VUES.filter(v => v.id === 'v-fete');
   // ?tout=1 force les vues conditionnelles, sauf celles qui n'auraient
   // rien à montrer (une annonce sans texte reste masquée).
   const l = VUES.filter(v => {
     if (!v.visible) return true;
-    if (v.sansMessageInutile) return v.visible();
+    if (v.sansMessageInutile || v.strict) return v.visible();
     return OPT.has('tout') || v.visible();
   });
   return l.length ? l : [VUES[0]];
@@ -820,6 +1051,8 @@ function afficher(n) {
   elJauge.style.setProperty('--duree', (v.duree / 1000) + 's');
   elJauge.classList.add('court');
 
+  // Une seule vue : ni jauge ni points, il n'y a rien à faire défiler.
+  document.body.classList.toggle('seule', actives.length === 1);
   elPoints.innerHTML = actives
     .map((_, k) => '<i class="' + (k === index ? 'active' : k < index ? 'faite' : '') + '"></i>').join('');
 
