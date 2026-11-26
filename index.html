@@ -705,7 +705,6 @@ const CONFIG = {
     date: '2026-11-27',
     nom: 'Saint-Éloi',
     voeu: 'Aujourd\'hui, on fête ça ensemble.',
-    voeuVeille: 'Demain, on fête ça ensemble.',
     heure: '11:00',
     lieu: 'Andiamo !',
     adresse: 'Rue de Beaumont 18, Gozée'
@@ -914,7 +913,7 @@ function estVeille(maintenant) {
 function texteCompte(maintenant) {
   const hm = (CONFIG.fete.heure || '').split(':').map(Number);
   if (!Number.isFinite(hm[0])) return '';
-  if (estVeille(maintenant)) return 'C\'est demain !';
+  if (estVeille(maintenant)) return '';   // la veille au soir : pas de décompte
   const cible = new Date(maintenant); cible.setHours(hm[0], hm[1] || 0, 0, 0);
   const min = Math.ceil((cible - maintenant) / 60000);
   if (min > 60)  return 'Dans ' + Math.floor(min / 60) + ' h ' + String(min % 60).padStart(2, '0');
@@ -925,7 +924,7 @@ function texteCompte(maintenant) {
 function majFete() {
   const n = new Date(), f = CONFIG.fete;
   $('#fete-compte').textContent = texteCompte(n);
-  $('#fete-voeu').textContent = (estVeille(n) ? f.voeuVeille : f.voeu) || '';
+  $('#fete-voeu').textContent = f.voeu || '';
 }
 (function preparerFete() {
   const f = CONFIG.fete;
